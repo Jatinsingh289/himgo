@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Mobirise v6.0.1, mobirise.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <link rel="shortcut icon" href="assets/images/images-1.jpeg-192x240.jpeg" type="image/x-icon">
+  <meta name="description" content="View and check seat availability for HRTC buses in real-time.">
+  
+  <title>HimGo: Seat Availability</title>
+  <link rel="stylesheet" href="assets/web/assets/mobirise-icons2/mobirise2.css">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap-reboot.min.css">
+  <link rel="stylesheet" href="assets/parallax/jarallax.css">
+  <link rel="stylesheet" href="assets/web/assets/gdpr-plugin/gdpr-styles.css">
+  <link rel="stylesheet" href="assets/animatecss/animate.css">
+  <link rel="stylesheet" href="assets/dropdown/css/style.css">
+  <link rel="stylesheet" href="assets/socicon/css/styles.css">
+  <link rel="stylesheet" href="assets/theme/css/style.css">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=LdzWEj" type="text/css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      background-color: #FFFFFF;
+      font-family: 'Golos Text', sans-serif;
+      background-image: linear-gradient(to bottom, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.9) 100%), url('assets/images/background1.webp');
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    
+    .seat-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 107, 60, 0.1);
+      backdrop-filter: blur(10px);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    
+    .nav-item select.form-control {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid #006B3C;
+      font-size: 14px;
+      width: 220px;
+      background-color: white;
+      color: #006B3C;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    
+    .nav-item select.form-control:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0,107,60,0.25);
+    }
+    
+    .seat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(5deg);
+      perspective: 1000px;
+      padding: 20px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(240,240,240,0.5));
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+    
+    /* Improved aisle display */
+    .seat-grid > :nth-child(2n) {
+      margin-right: 30px;
+    }
+    
+    .seat {
+      border: 2px solid #006B3C;
+      border-radius: 10px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(145deg, #ffffff, #f0f0f0);
+      box-shadow: 5px 5px 15px rgba(0,0,0,0.1), -5px -5px 15px rgba(255,255,255,0.8);
+      transform-style: preserve-3d;
+    }
+    
+    .seat:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(0,107,60,0.2);
+    }
+    
+    .seat-available {
+      background: linear-gradient(145deg, #007a44, #006B3C);
+      color: white;
+      box-shadow: 0 8px 15px rgba(0,107,60,0.3);
+    }
+    
+    .seat-booked {
+      background: linear-gradient(145deg, #ff5252, #F44336);
+      color: white;
+      cursor: not-allowed;
+      box-shadow: 0 8px 15px rgba(244,67,54,0.3);
+    }
+    
+    .seat-info {
+      margin-top: 5px;
+      font-size: 12px;
+    }
+    
+    /* Enhanced 3D tooltip */
+    .seat-tooltip {
+      position: absolute;
+      background: linear-gradient(145deg, #007a44, #006B3C);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 12px;
+      z-index: 10;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      white-space: nowrap;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .seat-tooltip:after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -8px;
+      border-width: 8px;
+      border-style: solid;
+      border-color: #006B3C transparent transparent transparent;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+    }
+    
+    .seat-tooltip.show {
+      opacity: 1;
+    }
+    
+    .seat-legend {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+      gap: 30px;
+      padding: 15px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(240,240,240,0.7));
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transform-style: preserve-3d;
+      transform: translateZ(5px);
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.7);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .legend-item:hover {
+      transform: translateY(-3px);
+    }
+    
+    .legend-color {
+      width: 25px;
+      height: 25px;
+      border-radius: 6px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+    
+    .legend-available {
+      background: linear-gradient(145deg, #007a44, #006B3C);
+    }
+    
+    .legend-booked {
+      background: linear-gradient(145deg, #ff5252, #F44336);
+    }
+    
+    .bus-info {
+      text-align: center;
+      margin-bottom: 30px;
+      background: linear-gradient(145deg, #ffffff, #f8f9fa);
+      padding: 20px;
+      border-radius: 15px;
+      border: 2px solid #006B3C;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transform-style: preserve-3d;
+      transform: translateZ(10px);
+    }
+    
+    /* Enhanced 3D notification system */
+    .notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 18px 25px;
+      background: linear-gradient(145deg, #007a44, #006B3C);
+      color: white;
+      border-radius: 12px;
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform: translateY(30px) scale(0.95);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .notification.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    .driver-section {
+      grid-column: span 4;
+      text-align: center;
+      background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      font-weight: bold;
+      border: 2px solid #006B3C;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+      transform-style: preserve-3d;
+      transform: translateZ(5px);
+    }
+    
+    .booking-options {
+      text-align: center;
+      margin-top: 30px;
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(240,240,240,0.7));
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transform-style: preserve-3d;
+      transform: translateZ(5px);
+      border: 1px solid rgba(0,107,60,0.2);
+    }
+    
+    .btn-book {
+      background: linear-gradient(145deg, #007a44, #006B3C);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 20px rgba(0,107,60,0.3);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 16px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .btn-book:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    .btn-book:hover:before {
+      left: 100%;
+    }
+    
+    .btn-book:hover {
+      background: linear-gradient(145deg, #008c4e, #007a44);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 25px rgba(0,107,60,0.4);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .seat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        transform: rotateX(3deg);
+        padding: 15px;
+      }
+      
+      .driver-section {
+        grid-column: span 2;
+      }
+      
+      .seat {
+        padding: 12px 8px;
+        font-size: 12px;
+        border-radius: 8px;
+      }
+      
+      .seat-info {
+        font-size: 10px;
+      }
+      
+      .booking-options {
+        padding: 15px;
+      }
+      
+      .btn-book {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .seat-legend {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .seat-container {
+        padding: 15px 10px;
+      }
+      
+      .seat-grid {
+        transform: none;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      }
+      
+      .seat {
+        padding: 10px 5px;
+      }
+      
+      .driver-section {
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+      
+      .notification {
+        bottom: 15px;
+        right: 15px;
+        left: 15px;
+        padding: 12px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section data-bs-version="5.1" class="menu menu2 cid-uUfDbKpT3m" once="menu" id="menu-5-uUfDbKpT3m">
+    <nav class="navbar navbar-dropdown navbar-fixed-top navbar-expand-lg">
+      <div class="container">
+        <div class="navbar-brand">
+          <span class="navbar-logo">
+            <a href="index.html">
+              <img src="assets/images/images-1.jpeg-192x240.jpeg" alt="HimGo" style="height: 4.3rem;">
+            </a>
+          </span>
+          <span class="navbar-caption-wrap"><a class="navbar-caption text-primary display-4" href="index.html">HimGo</a></span>
+        </div>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbarSupportedContent" data-bs-target="#navbarSupportedContent" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true">
+            <li class="nav-item">
+              <a class="nav-link link text-primary display-4" href="pages/tracker.html">Live Tracker</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-primary display-4" href="seat.html">Seat Availability</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-primary display-4" href="pages/login.html">Login</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link text-primary display-4" href="pages/register.html">Register</a>
+            </li>
+            <li class="nav-item dropdown">
+              <select id="busSelector" class="form-control nav-link text-primary">
+                <option value="">-- Select a Bus Route --</option>
+                <option value="shimla-manali">Shimla to Manali (HP-01-1234) - 08:00 AM</option>
+                <option value="manali-shimla">Manali to Shimla (HP-01-5678) - 09:30 AM</option>
+                <option value="shimla-delhi">Shimla to Delhi (HP-01-9012) - 10:15 AM</option>
+                <option value="delhi-shimla">Delhi to Shimla (HP-01-3456) - 11:45 AM</option>
+              </select>
+            </li>
+          </ul>
+          
+          <div class="navbar-buttons mbr-section-btn">
+            <a class="btn btn-primary display-4" href="index.html">Home</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <div class="container">
+    <div class="text-center mt-4">
+      <h2>HRTC Live - Seat Availability</h2>
+    </div>
+    
+    <div id="busDetails" style="display: none;" class="bus-details">
+      <div class="bus-info" id="busInfo">
+        <!-- Bus details will be populated by JavaScript -->
+      </div>
+      
+      <div class="seat-container">
+        <div class="seat-legend">
+          <div class="legend-item">
+            <div class="legend-color legend-available"></div>
+            <span>Available</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color legend-booked"></div>
+            <span>Booked</span>
+          </div>
+        </div>
+        
+        <div class="seat-grid" id="seatGrid">
+          <!-- Seats will be generated by JavaScript -->
+        </div>
+        
+        <div class="booking-options">
+          <button id="bookSelectedBtn" class="btn-book" disabled>Book Selected Seats</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="notification" class="notification">
+      <!-- Notifications will be shown here -->
+    </div>
+  </div>
+
+  <script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/smoothscroll/smooth-scroll.js"></script>
+  <script src="assets/ytplayer/index.js"></script>
+  <script src="assets/dropdown/js/navbar-dropdown.js"></script>
+  <script src="assets/theme/js/script.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const busSelector = document.getElementById('busSelector');
+      const busDetails = document.getElementById('busDetails');
+      const busInfo = document.getElementById('busInfo');
+      const seatGrid = document.getElementById('seatGrid');
+      const notification = document.getElementById('notification');
+      const bookSelectedBtn = document.getElementById('bookSelectedBtn');
+      
+      // Track selected seats
+      let selectedSeats = [];
+      
+      // Bus data - in a real application, this would come from a database
+      const busData = {
+        'shimla-manali': {
+          name: 'Shimla to Manali',
+          busNumber: 'HP-01-1234',
+          departure: '08:00 AM',
+          totalSeats: 36,
+          layout: '2-2', // 2 seats on each side of aisle
+          seats: {}
+        },
+        'manali-shimla': {
+          name: 'Manali to Shimla',
+          busNumber: 'HP-01-5678',
+          departure: '09:30 AM',
+          totalSeats: 28,
+          layout: '2-2',
+          seats: {}
+        },
+        'shimla-delhi': {
+          name: 'Shimla to Delhi',
+          busNumber: 'HP-01-9012',
+          departure: '10:15 AM',
+          totalSeats: 40,
+          layout: '2-2',
+          seats: {}
+        },
+        'delhi-shimla': {
+          name: 'Delhi to Shimla',
+          busNumber: 'HP-01-3456',
+          departure: '11:45 AM',
+          totalSeats: 32,
+          layout: '2-2',
+          seats: {}
+        }
+      };
+      
+      // Initialize seat data for each bus
+      for (const busId in busData) {
+        const bus = busData[busId];
+        for (let i = 1; i <= bus.totalSeats; i++) {
+          // 70% chance of being available initially
+          bus.seats[i] = {
+            id: i,
+            available: Math.random() > 0.3,
+            seatNumber: `${i < 10 ? '0' : ''}${i}`,
+            price: Math.floor(Math.random() * 200) + 300, // Random price between 300-500
+            selected: false
+          };
+        }
+      }
+      
+      // Bus selection change event
+      busSelector.addEventListener('change', function() {
+        const selectedBusId = this.value;
+        
+        // Reset selected seats
+        selectedSeats = [];
+        updateBookButton();
+        
+        if (selectedBusId) {
+          const selectedBus = busData[selectedBusId];
+          
+          // Show bus details
+          busInfo.innerHTML = `
+            <p><strong>Route:</strong> ${selectedBus.name} | <strong>Bus No:</strong> ${selectedBus.busNumber} | <strong>Departure:</strong> ${selectedBus.departure}</p>
+          `;
+          
+          // Clear previous seats
+          seatGrid.innerHTML = '';
+          
+          // Add driver section
+          const driverSection = document.createElement('div');
+          driverSection.className = 'driver-section';
+          driverSection.textContent = 'DRIVER';
+          seatGrid.appendChild(driverSection);
+          
+          // Create seats based on bus layout
+          createBusLayout(selectedBus);
+          
+          // Show the bus details section
+          busDetails.style.display = 'block';
+        } else {
+          // Hide the bus details section if no bus is selected
+          busDetails.style.display = 'none';
+        }
+      });
+      
+      function createBusLayout(bus) {
+        const [leftSeats, rightSeats] = bus.layout.split('-').map(Number);
+        const totalColumns = leftSeats + rightSeats;
+        
+        // Create seats
+        for (let i = 1; i <= bus.totalSeats; i++) {
+          const seat = bus.seats[i];
+          createSeat(seat, bus.busNumber);
+        }
+      }
+      
+      function createSeat(seatData, busNumber) {
+        const seat = document.createElement('div');
+        seat.id = `seat-${busNumber}-${seatData.id}`;
+        seat.className = `seat ${seatData.available ? 'seat-available' : 'seat-booked'}`;
+        seat.dataset.seatId = seatData.id;
+        seat.dataset.busNumber = busNumber;
+        
+        const seatIcon = document.createElement('div');
+        seatIcon.innerHTML = seatData.available ? '🟩' : '🟥';
+        
+        const seatInfo = document.createElement('div');
+        seatInfo.className = 'seat-info';
+        seatInfo.textContent = `Seat ${seatData.seatNumber}`;
+        
+        // Create tooltip
+        const tooltip = document.createElement('div');
+        tooltip.className = 'seat-tooltip';
+        tooltip.textContent = `Seat ${seatData.seatNumber} - ₹${seatData.price} - ${seatData.available ? 'Available' : 'Booked'}`;
+        
+        seat.appendChild(seatIcon);
+        seat.appendChild(seatInfo);
+        seat.appendChild(tooltip);
+        
+        // Add hover event for tooltip
+        seat.addEventListener('mouseenter', function() {
+          tooltip.classList.add('show');
+        });
+        
+        seat.addEventListener('mouseleave', function() {
+          tooltip.classList.remove('show');
+        });
+        
+        // Add click event for selecting seats
+        seat.addEventListener('click', function() {
+          const seatId = parseInt(this.dataset.seatId);
+          const busNumber = this.dataset.busNumber;
+          const busId = Object.keys(busData).find(id => busData[id].busNumber === busNumber);
+          
+          if (!busId) return;
+          
+          const seat = busData[busId].seats[seatId];
+          
+          if (!seat.available) {
+            // Show notification that seat is already booked
+            showNotification('This seat is already booked.');
+            return;
+          }
+          
+          // Toggle selection
+          seat.selected = !seat.selected;
+          
+          if (seat.selected) {
+            this.style.border = '3px solid #FFD700'; // Gold border for selected seats
+            selectedSeats.push({
+              busId: busId,
+              seatId: seatId,
+              seatNumber: seat.seatNumber,
+              price: seat.price
+            });
+          } else {
+            this.style.border = '1px solid #006B3C';
+            selectedSeats = selectedSeats.filter(s => !(s.busId === busId && s.seatId === seatId));
+          }
+          
+          updateBookButton();
+        });
+        
+        seatGrid.appendChild(seat);
+      }
+      
+      // Book selected seats button
+      bookSelectedBtn.addEventListener('click', function() {
+        if (selectedSeats.length === 0) return;
+        
+        const selectedBusId = busSelector.value;
+        if (!selectedBusId) return;
+        
+        // Book all selected seats
+        let totalPrice = 0;
+        let seatNumbers = [];
+        
+        selectedSeats.forEach(selectedSeat => {
+          const seat = busData[selectedSeat.busId].seats[selectedSeat.seatId];
+          const seatElement = document.getElementById(`seat-${busData[selectedSeat.busId].busNumber}-${selectedSeat.seatId}`);
+          
+          // Update seat data
+          seat.available = false;
+          seat.selected = false;
+          
+          // Update seat appearance
+          seatElement.className = 'seat seat-booked';
+          seatElement.style.border = '1px solid #006B3C';
+          
+          const seatIcon = seatElement.querySelector('div');
+          seatIcon.innerHTML = '🟥';
+          
+          // Update tooltip
+          const tooltip = seatElement.querySelector('.seat-tooltip');
+          tooltip.textContent = `Seat ${seat.seatNumber} - ₹${seat.price} - Booked`;
+          
+          totalPrice += seat.price;
+          seatNumbers.push(seat.seatNumber);
+        });
+        
+        // Clear selected seats
+        selectedSeats = [];
+        updateBookButton();
+        
+        // Show booking confirmation
+        showNotification(`Seats ${seatNumbers.join(', ')} booked successfully! Total: ₹${totalPrice}`);
+      });
+      
+      function updateBookButton() {
+        if (selectedSeats.length > 0) {
+          const totalPrice = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+          bookSelectedBtn.textContent = `Book ${selectedSeats.length} Seat${selectedSeats.length > 1 ? 's' : ''} - ₹${totalPrice}`;
+          bookSelectedBtn.disabled = false;
+        } else {
+          bookSelectedBtn.textContent = 'Book Selected Seats';
+          bookSelectedBtn.disabled = true;
+        }
+      }
+      
+      // Simulate real-time updates from other users
+      setInterval(function() {
+        const selectedBusId = busSelector.value;
+        if (!selectedBusId) return;
+        
+        const selectedBus = busData[selectedBusId];
+        const totalSeats = selectedBus.totalSeats;
+        
+        // Randomly select a seat to update
+        const randomSeatId = Math.floor(Math.random() * totalSeats) + 1;
+        const seat = document.getElementById(`seat-${selectedBus.busNumber}-${randomSeatId}`);
+        
+        if (seat && selectedBus.seats[randomSeatId].available && !selectedBus.seats[randomSeatId].selected) {
+          // Only update if the seat is available and not selected
+          selectedBus.seats[randomSeatId].available = false;
+          
+          seat.classList.remove('seat-available');
+          seat.classList.add('seat-booked');
+          seat.style.border = '1px solid #006B3C';
+          
+          const seatIcon = seat.querySelector('div');
+          seatIcon.innerHTML = '🟥';
+          
+          // Update tooltip
+          const tooltip = seat.querySelector('.seat-tooltip');
+          tooltip.textContent = `Seat ${selectedBus.seats[randomSeatId].seatNumber} - ₹${selectedBus.seats[randomSeatId].price} - Booked`;
+          
+          showNotification(`Seat ${selectedBus.seats[randomSeatId].seatNumber} was just booked by another user!`);
+          
+          // Remove from selected seats if it was selected
+          selectedSeats = selectedSeats.filter(s => !(s.busId === selectedBusId && s.seatId === randomSeatId));
+          updateBookButton();
+        }
+      }, 15000); // Every 15 seconds
+      
+      function showNotification(message) {
+        notification.textContent = message;
+        notification.classList.add('show');
+        
+        setTimeout(function() {
+          notification.classList.remove('show');
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>

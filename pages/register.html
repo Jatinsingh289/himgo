@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your HimGo account - HRTC bus tracking service">
+    <title>Register - HimGo</title>
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'himgreen': '#006B3C',
+                        'himgreen-light': '#007a44'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../assets/parallax/jarallax.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .register-card {
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+        
+        .register-form {
+            transform-style: preserve-3d;
+            transform: translateZ(20px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+        }
+        
+        .btn-3d {
+            transform-style: preserve-3d;
+            transform: translateZ(10px);
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #006B3C, #007a44);
+            box-shadow: 0 10px 15px -3px rgba(0, 107, 60, 0.3), 0 4px 6px -2px rgba(0, 107, 60, 0.2);
+        }
+        
+        .btn-3d:hover {
+            transform: translateZ(15px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(0, 107, 60, 0.4), 0 10px 10px -5px rgba(0, 107, 60, 0.3);
+            background: linear-gradient(145deg, #007a44, #006B3C);
+        }
+        
+        .input-3d:focus {
+            box-shadow: 0 10px 15px -3px rgba(0, 107, 60, 0.2), 0 4px 6px -2px rgba(0, 107, 60, 0.1);
+            transform: translateZ(5px);
+        }
+        
+        .role-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .role-card:hover {
+            transform: translateZ(10px) scale(1.03);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .role-card.selected {
+            border-color: #006B3C;
+            box-shadow: 0 0 0 2px #006B3C, 0 10px 15px -3px rgba(0, 107, 60, 0.2), 0 4px 6px -2px rgba(0, 107, 60, 0.1);
+            transform: translateZ(15px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <!-- Minimalist Dark Background -->
+    <div class="fixed inset-0 bg-black bg-opacity-80 z-[-2]"></div>
+    
+
+    
+    <!-- Transparent Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-20 z-[-1]"></div>
+    <div class="max-w-md w-full space-y-8 register-card p-8 rounded-2xl">
+        <!-- Header -->
+        <div class="text-center transform-gpu transition-all duration-300 hover:scale-105">
+            <a href="../index.html" class="text-4xl font-bold text-himgreen flex items-center justify-center gap-2 hover:text-himgreen-light transition-all duration-300 text-shadow">
+                <i class="fas fa-bus"></i> <span style="text-shadow: 0 2px 4px rgba(0,0,0,0.1);">HimGo</span>
+            </a>
+            <h2 class="mt-6 text-3xl font-extrabold text-white" style="text-shadow: 0 1px 2px rgba(0,0,0,0.1);">
+                Create your account
+            </h2>
+            <p class="mt-2 text-sm text-gray-300">
+                Or
+                <a href="login.html" class="font-medium text-white hover:text-gray-300 transition-all duration-300 hover:scale-105 inline-flex items-center">
+                    <i class="fas fa-sign-in-alt mr-1"></i> sign in to your existing account
+                </a>
+            </p>
+        </div>
+
+        <!-- Registration Form -->
+        <form class="mt-8 space-y-6 register-form p-6 rounded-xl" id="registerForm">
+            <div class="space-y-5">
+                <!-- Full Name Field -->
+                <div class="transform transition-all duration-300 hover:scale-102">
+                    <label for="fullName" class="block text-sm font-medium text-white mb-2 flex items-center">
+                        <i class="fas fa-user mr-2 text-himgreen"></i> Full Name
+                    </label>
+                    <div class="relative rounded-lg shadow-sm">
+                        <input id="fullName" name="fullName" type="text" autocomplete="name" required
+                               class="input-3d appearance-none relative block w-full px-4 py-3 border border-gray-700 placeholder-gray-400 text-white bg-black bg-opacity-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-himgreen focus:border-himgreen focus:z-10 sm:text-sm transition-all duration-300"
+                               placeholder="Enter your full name">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                            <i class="fas fa-asterisk text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Email Field -->
+                <div class="transform transition-all duration-300 hover:scale-102">
+                    <label for="email" class="block text-sm font-medium text-white mb-2 flex items-center">
+                        <i class="fas fa-envelope mr-2 text-himgreen"></i> Email address
+                    </label>
+                    <div class="relative rounded-lg shadow-sm">
+                        <input id="email" name="email" type="email" autocomplete="email" required
+                               class="input-3d appearance-none relative block w-full px-4 py-3 border border-gray-700 placeholder-gray-400 text-white bg-black bg-opacity-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-himgreen focus:border-himgreen focus:z-10 sm:text-sm transition-all duration-300"
+                               placeholder="Enter your email">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                            <i class="fas fa-asterisk text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Password Field -->
+                <div class="transform transition-all duration-300 hover:scale-102">
+                    <label for="password" class="block text-sm font-medium text-white mb-2 flex items-center">
+                        <i class="fas fa-lock mr-2 text-himgreen"></i> Password
+                    </label>
+                    <div class="relative rounded-lg shadow-sm">
+                        <input id="password" name="password" type="password" autocomplete="new-password" required
+                               class="input-3d appearance-none relative block w-full px-4 py-3 border border-gray-700 placeholder-gray-400 text-white bg-black bg-opacity-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-himgreen focus:border-himgreen focus:z-10 sm:text-sm transition-all duration-300"
+                               placeholder="Create a strong password">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                            <i class="fas fa-asterisk text-xs"></i>
+                        </div>
+                    </div>
+                    <p class="mt-1 text-xs text-gray-300 flex items-center">
+                        <i class="fas fa-info-circle mr-1"></i> Must be at least 8 characters long
+                    </p>
+                </div>
+                
+                <!-- Confirm Password Field -->
+                <div class="transform transition-all duration-300 hover:scale-102">
+                    <label for="confirmPassword" class="block text-sm font-medium text-white mb-2 flex items-center">
+                        <i class="fas fa-shield-alt mr-2 text-himgreen"></i> Confirm Password
+                    </label>
+                    <div class="relative rounded-lg shadow-sm">
+                        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required
+                               class="input-3d appearance-none relative block w-full px-4 py-3 border border-gray-700 placeholder-gray-400 text-white bg-black bg-opacity-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-himgreen focus:border-himgreen focus:z-10 sm:text-sm transition-all duration-300"
+                               placeholder="Confirm your password">
+                        <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                            <i class="fas fa-asterisk text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Selection -->
+            <div class="mt-8">
+                <label class="block text-sm font-medium text-gray-700 mb-3 flex items-center">
+                    <i class="fas fa-user-tag mr-2 text-himgreen"></i> Select your role
+                </label>
+                <div class="grid grid-cols-2 gap-6">
+                    <label class="role-card relative flex cursor-pointer rounded-xl border border-gray-300 bg-white p-5 shadow-md focus:outline-none transition-all duration-300 hover:border-himgreen">
+                        <input type="radio" name="role" value="passenger" checked
+                               class="sr-only" aria-labelledby="passenger-label" aria-describedby="passenger-description"
+                               onchange="this.closest('.role-card').classList.add('selected'); document.querySelector('.role-card:not(:has(:checked))').classList.remove('selected')">
+                        <span class="flex flex-1">
+                            <span class="flex flex-col items-center text-center">
+                                <i class="fas fa-user text-himgreen text-2xl mb-2"></i>
+                                <span id="passenger-label" class="block text-sm font-bold text-gray-900">Passenger</span>
+                                <span id="passenger-description" class="mt-2 flex items-center text-sm text-gray-600">
+                                    Track buses and check seat availability
+                                </span>
+                            </span>
+                        </span>
+                        <span class="pointer-events-none absolute -inset-px rounded-xl border-2 border-transparent peer-checked:border-himgreen" aria-hidden="true"></span>
+                    </label>
+                    
+                    <label class="role-card relative flex cursor-pointer rounded-xl border border-gray-300 bg-white p-5 shadow-md focus:outline-none transition-all duration-300 hover:border-himgreen">
+                        <input type="radio" name="role" value="driver"
+                               class="sr-only" aria-labelledby="driver-label" aria-describedby="driver-description"
+                               onchange="this.closest('.role-card').classList.add('selected'); document.querySelector('.role-card:not(:has(:checked))').classList.remove('selected')">
+                        <span class="flex flex-1">
+                            <span class="flex flex-col items-center text-center">
+                                <i class="fas fa-bus text-himgreen text-2xl mb-2"></i>
+                                <span id="driver-label" class="block text-sm font-bold text-gray-900">Driver</span>
+                                <span id="driver-description" class="mt-2 flex items-center text-sm text-gray-600">
+                                    Update bus location and status
+                                </span>
+                            </span>
+                        </span>
+                        <span class="pointer-events-none absolute -inset-px rounded-xl border-2 border-transparent peer-checked:border-himgreen" aria-hidden="true"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="flex items-center mt-6 transform transition-all duration-300 hover:scale-102">
+                <input id="terms" name="terms" type="checkbox" required
+                       class="h-5 w-5 text-himgreen focus:ring-himgreen border-gray-300 rounded">
+                <label for="terms" class="ml-3 block text-sm text-gray-700">
+                    I agree to the
+                    <a href="#" class="text-himgreen hover:text-himgreen-light font-medium transition-colors duration-300">
+                        Terms of Service
+                    </a>
+                    and
+                    <a href="#" class="text-himgreen hover:text-himgreen-light font-medium transition-colors duration-300">
+                        Privacy Policy
+                    </a>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="mt-8">
+                <button type="submit" id="registerBtn"
+                        class="group relative w-full flex justify-center py-2 px-4 border border-white text-sm font-medium rounded-md text-white bg-black bg-opacity-50 hover:bg-opacity-70 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white transition-all duration-300">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-4">
+                        <i class="fas fa-user-plus text-white"></i>
+                    </span>
+                    CREATE ACCOUNT
+                </button>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="text-center mt-6 transform transition-all duration-300 hover:scale-105">
+                <a href="../index.html" class="font-medium text-himgreen hover:text-himgreen-light inline-flex items-center">
+                    <i class="fas fa-home mr-2"></i> Back to Home
+                </a>
+            </div>
+        </form>
+
+        <!-- Alert Messages -->
+        <div id="alertContainer" class="hidden mt-6">
+            <div id="alertMessage" class="rounded-xl p-4 shadow-lg transform-gpu transition-all duration-300 hover:scale-102" style="transform-style: preserve-3d; transform: translateZ(5px);">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i id="alertIcon" class="fas fa-info-circle h-6 w-6"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p id="alertText" class="text-sm font-medium"></p>
+                    </div>
+                    <button type="button" class="ml-auto bg-transparent text-gray-400 hover:text-gray-500 focus:outline-none" onclick="document.getElementById('alertContainer').classList.add('hidden')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="../assets/js/auth.js"></script>
+    <!-- Parallax JS -->
+    <script src="../assets/parallax/jarallax.js"></script>
+    <script>
+        // Initialize Jarallax
+        jarallax(document.querySelectorAll('.jarallax'));
+    </script>
+</body>
+</html>
